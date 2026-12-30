@@ -1,6 +1,0 @@
-{
-  "name": "Qaamuus",
-  "description": "Offline Somali dictionary (Qaamuus Af-Soomaali) with instant search, bookmarks, history, audio pronunciation, interactive Word of the Day notifications, and a quick-access home screen widget.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
