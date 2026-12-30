@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="so" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E131A" />
+  <title>Qaamuus — Af-Soomaali</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./qaamuus_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Adaptive Side Navigation Rail (Desktop/Tablet) & Bottom Nav Bar (Mobile) -->
+    <nav class="app-nav" aria-label="Qaybaha Qaamuus">
+      <button class="nav-item active" data-tab="explore" type="button">
+        <span class="nav-icon" aria-hidden="true">⌕</span>
+        <span class="nav-label">Raadi</span>
+      </button>
+      <button class="nav-item" data-tab="bookmarks" type="button">
+        <span class="nav-icon" aria-hidden="true">★</span>
+        <span class="nav-label">Kaydka</span>
+      </button>
+      <button class="nav-item" data-tab="history" type="button">
+        <span class="nav-icon" aria-hidden="true">↺</span>
+        <span class="nav-label">Taariikh</span>
+      </button>
+      <button class="nav-item" data-tab="settings" type="button">
+        <span class="nav-icon" aria-hidden="true">⚙</span>
+        <span class="nav-label">Dejinta</span>
+      </button>
+      <button class="nav-item" data-tab="ciyaar" type="button">
+        <span class="nav-icon" aria-hidden="true">▦</span>
+        <span class="nav-label">Ciyaar</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- EXPLORE TAB -->
+      <section id="tab-explore" class="tab-panel active">
+        <header class="app-header">
+          <div class="brand">
+            <img src="./qaamuus_logo.png" alt="Astaanta Qaamuus" class="brand-logo" />
+            <div class="brand-text">
+              <h1 class="brand-title">Qaamuus</h1>
+              <p class="brand-subtitle">Af-Soomaali • Offline Web App</p>
+            </div>
+          </div>
+          <span class="count-badge" id="totalCountBadge">Diyaarin…</span>
+        </header>
+
+        <div class="search-box">
+          <span class="search-leading" aria-hidden="true">⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            inputmode="search"
+            placeholder="Raadi erey, macne, ama tusaale…"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="icon-btn hidden" type="button" aria-label="Nadiifi raadinta">✕</button>
+        </div>
+
+        <div id="posChips" class="chip-strip" role="group" aria-label="Nooca ereyga"></div>
+        <div id="alphabetStrip" class="alphabet-strip" role="group" aria-label="Xuruufaha Af-Soomaaliga"></div>
+
+        <div id="loadingBanner" class="card loading-card">
+          <img src="./qaamuus_logo.png" alt="" class="loading-logo" />
+          <div>
+            <strong>Diyaarinta Qaamuuska…</strong>
+            <p class="muted" id="loadingStatus">Waxaa la soo dejinayaa qaamuus-data.json…</p>
+          </div>
+        </div>
+
+        <div id="wotdCard" class="wotd-card hidden"></div>
+
+        <div class="results-meta" id="resultsMeta"></div>
+        <div id="wordList" class="word-list"></div>
+        <div class="load-more-wrap">
+          <button id="loadMoreBtn" class="btn-outlined hidden" type="button"></button>
+        </div>
+      </section>
+
+      <!-- BOOKMARKS TAB -->
+      <section id="tab-bookmarks" class="tab-panel">
+        <header class="app-header">
+          <div>
+            <h1 class="page-title">Kaydkaaga</h1>
+            <p class="brand-subtitle">Ereyada aad calaamadaysatay</p>
+          </div>
+          <span class="count-badge primary-badge" id="bookmarkCountBadge">0 kaydsan</span>
+        </header>
+        <div id="bookmarksList" class="word-list"></div>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section id="tab-history" class="tab-panel">
+        <header class="app-header">
+          <div>
+            <h1 class="page-title">Taariikhda</h1>
+            <p class="brand-subtitle">Raadintii iyo ereyadii aad furtay</p>
+          </div>
+          <button id="clearHistoryBtn" class="btn-text" type="button">Tirtir</button>
+        </header>
+        <div id="searchHistorySection"></div>
+        <div id="wordHistoryList" class="word-list"></div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tab-settings" class="tab-panel">
+        <header class="app-header">
+          <div>
+            <h1 class="page-title">Dejinta</h1>
+            <p class="brand-subtitle">Habka akhriska, muuqaalka & talo-soojeedinta</p>
+          </div>
+        </header>
+
+        <div class="card settings-card">
+          <h2>Cabbirka Farta (Habka Akhriska)</h2>
+          <p class="muted">Dooro cabbirka farta ee qeexidda iyo maahmaahyada.</p>
+          <div class="segmented-row" id="fontPresetRow">
+            <button type="button" class="seg-btn" data-scale="0.88">Yar</button>
+            <button type="button" class="seg-btn active" data-scale="1">Dhexdhexaad</button>
+            <button type="button" class="seg-btn" data-scale="1.22">Weyn</button>
+          </div>
+          <input id="fontScaleSlider" type="range" min="0.85" max="1.35" step="0.01" value="1" class="range-input" />
+          <div class="sample-reading scaled-text">
+            Tusaale akhris: Aqoon la’aani waa iftiin la’aan — erey kasta waad taaban kartaa.
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <h2>Muuqaalka &amp; Habka Mugdiga</h2>
+          <p class="muted">Habka mugdiga (Dark Mode) waa habka aasaasiga ah.</p>
+          <div class="segmented-row" id="themeRow">
+            <button type="button" class="seg-btn active" data-theme-choice="dark">Mugdi</button>
+            <button type="button" class="seg-btn" data-theme-choice="light">Iftiin</button>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <h2>Soo jeedi erey ama saxid</h2>
+          <p class="muted">Kaydi offline (browser-kaaga) ama ku dir Email/Share.</p>
+          <button id="openSuggestFromSettings" class="btn-primary full-width" type="button">
+            Soo Jeedi Erey / Saxid
+          </button>
+          <div id="suggestionsQueueWrap" class="suggestions-wrap"></div>
+        </div>
+      </section>
+
+      <!-- CIYAAR TAB -->
+      <section id="tab-ciyaar" class="tab-panel">
+        <header class="app-header">
+          <div>
+            <h1 class="page-title">Ciyaar</h1>
+            <p class="brand-subtitle" id="ciyaarSubtitle">EreyLe Halxidhaale • Wordle Af-Soomaali</p>
+          </div>
+          <span class="count-badge" id="ciyaarCountBadge">0 erey</span>
+        </header>
+
+        <div class="segmented-row" id="gameTypeRow">
+          <button type="button" class="seg-btn active" data-game="ereyle">EreyLe</button>
+          <button type="button" class="seg-btn" data-game="qeexidda">Qeexidda</button>
+        </div>
+
+        <div id="ereyleContainer" class="game-container"></div>
+        <div id="qeexiddaContainer" class="game-container hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Word Detail Modal -->
+  <div id="detailOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet detail-sheet">
+      <div class="sheet-topbar">
+        <button id="detailBackBtn" class="icon-btn" type="button" aria-label="Dib u noqo">←</button>
+        <div class="sheet-title-wrap">
+          <span id="detailCategory" class="muted small"></span>
+          <span id="detailStackBadge" class="mini-badge hidden"></span>
+        </div>
+        <div class="sheet-actions">
+          <button id="detailSuggestBtn" class="icon-btn" type="button" aria-label="Soo jeedi saxid">✎</button>
+          <button id="detailShareBtn" class="icon-btn" type="button" aria-label="La wadaag">↗</button>
+          <button id="detailBookmarkBtn" class="icon-btn" type="button" aria-label="Kaydi">☆</button>
+        </div>
+      </div>
+      <div id="detailBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Suggest Word Modal -->
+  <div id="suggestOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet compact-sheet">
+      <div class="sheet-topbar">
+        <strong>Soo jeedi erey ama saxid</strong>
+        <button id="closeSuggestBtn" class="icon-btn" type="button" aria-label="Xir">✕</button>
+      </div>
+      <form id="suggestForm" class="sheet-body form-stack">
+        <label class="field-label">
+          <span>Ereyga</span>
+          <input id="suggestWordInput" type="text" required placeholder="Ereyga..." />
+        </label>
+        <div>
+          <span class="field-title">Nooca</span>
+          <div class="chip-strip wrap-strip" id="suggestTypeChips">
+            <button type="button" class="chip-btn active" data-type="Saxid">Saxid</button>
+            <button type="button" class="chip-btn" data-type="Talo / Erey Cusub">Talo / Erey Cusub</button>
+            <button type="button" class="chip-btn" data-type="Maahmaah">Maahmaah</button>
+          </div>
+        </div>
+        <label class="field-label">
+          <span>Faahfaahin</span>
+          <textarea id="suggestDetailsInput" rows="3" required placeholder="Macne, saxid, ama tusaale..."></textarea>
+        </label>
+        <div class="row-actions">
+          <button type="submit" class="btn-primary flex-1">Kaydi Offline</button>
+          <button id="shareSuggestBtn" type="button" class="btn-outlined">Dir / Wadaag</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
